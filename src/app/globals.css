@@ -296,6 +296,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex="0"]:focus
 .playground-controls svg { width: 15px; height: 15px; color: var(--accent-text); }
 .playground-copy .motion-note { margin-top: 16px; color: var(--muted-strong); font-size: 11px; line-height: 1.6; }
 
+.princess-section { padding-block: 88px; border-top: 1px solid var(--border); background: var(--canvas); }
+.princess-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); align-items: center; gap: clamp(32px, 6vw, 96px); }
+.princess-copy { display: grid; gap: 16px; }
+.princess-copy .section-kicker { display: inline-flex; align-items: center; gap: 8px; }
+.princess-copy h2 { margin: 0; font-family: var(--display); font-size: clamp(44px, 5.8vw, 76px); font-weight: 600; letter-spacing: -.055em; line-height: .98; }
+.princess-copy h2 span { color: var(--accent-text); }
+.princess-lead { max-width: 42ch; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.72; }
+.princess-meta { display: grid; max-width: 420px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 8px 0 0; border: 1px solid var(--border); background: var(--surface); }
+.princess-meta > div { display: grid; gap: 4px; padding: 12px 15px; }
+.princess-meta > div + div { border-left: 1px solid var(--border); }
+.princess-meta dt { color: var(--muted-strong); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; }
+.princess-meta dd { margin: 0; color: var(--ink); font-size: 13px; font-weight: 500; }
+.princess-frame { position: relative; width: 100%; max-width: 340px; margin: 0 0 0 auto; border: 1px solid var(--border); background: var(--surface); }
+.princess-frame-head, .princess-frame-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .07em; color: var(--muted-strong); }
+.princess-frame-head { border-bottom: 1px solid var(--border); background: var(--surface-raised); }
+.princess-frame-head > span:first-child { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.princess-photo-wrap { overflow: hidden; background: #0d141c; }
+.princess-photo-wrap img { display: block; width: 100%; height: auto; }
+.princess-frame-foot { border-top: 1px solid var(--border); background: var(--surface-raised); color: var(--ink); }
+.princess-heart { color: var(--accent-bright); font-size: 12px; line-height: 1; }
+
 .contact-section { padding-top: 84px; border-top: 1px solid var(--border); background: var(--surface); }
 .contact-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(360px, 1.05fr); align-items: center; gap: clamp(40px, 7vw, 110px); padding-block: 24px 84px; }
 .contact-heading h2 { margin: 18px 0 14px; font-family: var(--display); font-size: clamp(46px, 6vw, 80px); font-weight: 600; letter-spacing: -.06em; line-height: .98; }
@@ -544,6 +565,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex="0"]:focus
   .playground-modes { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .playground-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .playground-controls button { justify-content: center; }
+  .princess-section { padding-block: 56px; }
+  .princess-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .princess-copy h2 { font-size: clamp(36px, 10.5vw, 52px); }
+  .princess-lead { font-size: 14.5px; }
+  .princess-meta { max-width: 100%; }
+  .princess-frame { max-width: 320px; margin-inline: auto; }
   .contact-section { padding-top: 56px; }
   .contact-layout { grid-template-columns: minmax(0,1fr); gap: 24px; padding-block: 16px 48px; }
   .contact-heading h2 { font-size: clamp(38px, 11vw, 56px); }

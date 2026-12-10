@@ -578,6 +578,62 @@ function Playground() {
   </section>;
 }
 
+function MyPrincess() {
+  return (
+    <section className="princess-section" id="my-princess" aria-labelledby="princess-title">
+      <div className="content-wrap princess-layout">
+        <div className="princess-copy">
+          <p className="section-kicker">
+            <span className="status-pip" aria-hidden="true" /> PERSONAL <span>/</span> FAVORITE
+          </p>
+          <h2 id="princess-title">
+            My Princess<span>.</span>
+          </h2>
+          <p className="princess-lead">
+            Favorite person behind the screen — the quiet reason the days feel lighter.
+          </p>
+          <dl className="princess-meta" aria-label="Personal note details">
+            <div>
+              <dt>DEDICATED TO</dt>
+              <dd>My Princess</dd>
+            </div>
+            <div>
+              <dt>PLACE</dt>
+              <dd>Always favorite</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure className="princess-frame">
+          <span className="graph-corner graph-corner-tl" aria-hidden="true" />
+          <span className="graph-corner graph-corner-tr" aria-hidden="true" />
+          <span className="graph-corner graph-corner-bl" aria-hidden="true" />
+          <span className="graph-corner graph-corner-br" aria-hidden="true" />
+          <div className="princess-frame-head">
+            <span>
+              <span className="status-pip" aria-hidden="true" /> FRAME / 01
+            </span>
+            <span>MY PRINCESS</span>
+          </div>
+          <div className="princess-photo-wrap">
+            <Image
+              src="/gallery/my-princess.jpg"
+              alt="My Princess"
+              width={576}
+              height={1024}
+              sizes="(max-width: 760px) 88vw, 340px"
+            />
+          </div>
+          <figcaption className="princess-frame-foot">
+            <span>MY PRINCESS</span>
+            <span className="princess-heart" aria-hidden="true">♥</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 function formatChannelSub(value: string) {
   const cleaned = value.replace(/^https?:\/\/(?:www\.)?/i, "").replace(/\/+$/, "");
   if (cleaned.startsWith("instagram.com/")) return `@${cleaned.slice("instagram.com/".length)}`;
@@ -685,4 +741,4 @@ function CommandPalette() {
 }
 
 function SkipLink() { return <a className="skip-link" href="#main-content">Skip to content</a>; }
-export function PortfolioClient() { return <><SkipLink/><PortfolioNavigation/><main id="main-content" tabIndex={-1}><Hero/><About/><Skills/><Projects/><Journey/><Playground/><Contact/></main><MusicPlayer/><Terminal showLauncher={false}/><CommandPalette/></>; }
+export function PortfolioClient() { return <><SkipLink/><PortfolioNavigation/><main id="main-content" tabIndex={-1}><Hero/><About/><Skills/><Projects/><Journey/><Playground/><MyPrincess/><Contact/></main><MusicPlayer/><Terminal showLauncher={false}/><CommandPalette/></>; }
