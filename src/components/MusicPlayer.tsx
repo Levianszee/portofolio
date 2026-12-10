@@ -162,32 +162,37 @@ export function MusicPlayer() {
     >
       <audio ref={audioRef} src={TRACK.src} loop preload="auto" />
 
-      <button
-        type="button"
-        className="music-play-btn"
-        onClick={togglePlay}
-        aria-pressed={isPlaying}
-        aria-label={isPlaying ? `Pause ${TRACK.title}` : `Play ${TRACK.title}`}
-      >
-        <Icon name={isPlaying ? "pause" : "play"} />
-      </button>
-
       {minimized ? (
         <button
           type="button"
-          className="music-chip-expand"
+          className="music-mini-toggle"
           onClick={() => setMinimized(false)}
-          aria-label="Expand music player"
+          title={`Show music player (${TRACK.title})`}
+          aria-label={`Expand music player: ${TRACK.title} (${statusText.toLowerCase()})`}
         >
-          <span className="music-eq" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-          <span className="music-chip-title">{TRACK.title}</span>
+          {isPlaying && !muted && volume > 0 ? (
+            <span className="music-eq" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          ) : (
+            <Icon name="music" />
+          )}
         </button>
       ) : (
         <>
+          <button
+            type="button"
+            className="music-play-btn"
+            onClick={togglePlay}
+            aria-pressed={isPlaying}
+            title={isPlaying ? "Pause" : "Play"}
+            aria-label={isPlaying ? `Pause ${TRACK.title}` : `Play ${TRACK.title}`}
+          >
+            <Icon name={isPlaying ? "pause" : "play"} />
+          </button>
+
           <div className="music-meta">
             <div className="music-status-row">
               <span className="music-eq" aria-hidden="true">
@@ -210,6 +215,7 @@ export function MusicPlayer() {
               className="music-icon-btn"
               onClick={toggleMute}
               aria-pressed={muted || volume === 0}
+              title={muted || volume === 0 ? "Unmute" : "Mute"}
               aria-label={muted || volume === 0 ? "Unmute music" : "Mute music"}
             >
               <Icon name={muted || volume === 0 ? "volumeMuted" : "volume"} />
@@ -226,11 +232,12 @@ export function MusicPlayer() {
             />
             <button
               type="button"
-              className="music-icon-btn"
+              className="music-icon-btn music-minimize-btn"
               onClick={() => setMinimized(true)}
+              title="Minimize player"
               aria-label="Minimize music player"
             >
-              <Icon name="minimize" />
+              <Icon name="chevronDown" />
             </button>
           </div>
         </>
