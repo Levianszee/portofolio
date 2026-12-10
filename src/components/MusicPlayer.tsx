@@ -120,6 +120,30 @@ export function MusicPlayer() {
     return () => window.removeEventListener("portfolio:music-toggle", onToggleEvent);
   }, [togglePlay]);
 
+  useEffect(() => {
+    if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: TRACK.title,
+      artist: TRACK.artist,
+      album: "levian.dev",
+      artwork: [
+        { src: "/sasuke-thumb.png", sizes: "512x512", type: "image/png" },
+      ],
+    });
+    navigator.mediaSession.setActionHandler("play", () => {
+      userPausedRef.current = false;
+      void startPlayback();
+    });
+    navigator.mediaSession.setActionHandler("pause", () => {
+      userPausedRef.current = true;
+      audioRef.current?.pause();
+    });
+    return () => {
+      navigator.mediaSession.setActionHandler("play", null);
+      navigator.mediaSession.setActionHandler("pause", null);
+    };
+  }, [startPlayback]);
+
   const toggleMute = () => {
     const audio = audioRef.current;
     if (!audio) return;

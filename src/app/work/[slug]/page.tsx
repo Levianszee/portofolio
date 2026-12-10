@@ -10,7 +10,7 @@ export function generateStaticParams() { return profile.projects.map(({ slug }) 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = profile.projects.find((item) => item.slug === slug);
-  return project ? { title: `${project.name} — levian.dev`, description: project.summary } : { title: "Project not found — levian.dev" };
+  return project ? { title: project.name, description: project.summary } : { title: "Project not found" };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
