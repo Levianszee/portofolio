@@ -33,6 +33,7 @@ const SasukeStage = dynamic(() => import("@/components/SasukeStage").then((mod) 
 function launchTerminal() { window.dispatchEvent(new CustomEvent("portfolio:terminal-open")); }
 function launchPalette() { window.dispatchEvent(new CustomEvent("portfolio:palette-open")); }
 function toggleMusic() { window.dispatchEvent(new CustomEvent("portfolio:music-toggle")); }
+function nextMusicTrack() { window.dispatchEvent(new CustomEvent("portfolio:music-next")); }
 
 function PortfolioNavigation() {
   const [active, setActive] = useState("home");
@@ -667,7 +668,8 @@ function CommandPalette() {
     ...navigation.map((item) => ({ label: `Go to ${item.label}`, detail: item.href, keywords: item.label, run: () => document.querySelector(item.href)?.scrollIntoView({ behavior: "smooth" }) })),
     ...profile.projects.map((project) => ({ label: `Search project: ${project.name}`, detail: project.category, keywords: `project ${project.name} ${project.category}`, run: () => { document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" }); window.dispatchEvent(new CustomEvent("portfolio:project-open", { detail: project.slug })); } })),
     { label: "Open terminal", detail: "Local profile commands", keywords: "terminal shell", run: launchTerminal },
-    { label: "Toggle background music", detail: "Mr Loverman — Ricky Montgomery", keywords: "music audio song play pause", run: toggleMusic },
+    { label: "Toggle background music", detail: "Play or pause playlist", keywords: "music audio song play pause mr loverman december", run: toggleMusic },
+    { label: "Next background track", detail: "Mr Loverman / December", keywords: "music next skip track song december neck deep", run: nextMusicTrack },
     ...(profile.socialLinks.github ? [{ label: "Open GitHub", detail: profile.socialLinks.github, keywords: "github source code", run: () => window.open(profile.socialLinks.github, "_blank", "noopener,noreferrer") }] : []),
     ...(profile.profile.resume ? [{ label: "Download CV", detail: "Resume", keywords: "resume cv", run: () => window.open(profile.profile.resume, "_blank", "noopener,noreferrer") }] : []),
     ...(profile.profile.email ? [{ label: "Contact by email", detail: profile.profile.email, keywords: "contact email", run: () => { window.location.href = `mailto:${profile.profile.email}`; } }] : []),
